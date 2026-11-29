@@ -20,6 +20,7 @@ data/                                 experimental and digitized data (described
     Damkohler_laminar_flames.ipynb    notebook: laminar flames at Damköhler's conditions
     mechanisms/                       chemical mechanisms for these flames
     Damkohler_laminar_flames/         output of Damkohler_laminar_flames.ipynb
+    Kumar_2026_laminar_flames.py      script: laminar flames for Kumar_2026_Toronto.csv
 figures/                              output of make_figures.ipynb
 ```
 
@@ -40,10 +41,11 @@ The notebook writes to `figures/`:
 - `graphical_abstract`: the graphical abstract, a single panel based on figure 4(*b*) on a 6 cm × 5 cm canvas, as a
   1200 dpi JPEG and a PDF;
 - `sym_*.pdf`: the plot symbols used in table 1;
-- `predictions.csv`: for each of the 80 measurements, the inputs, $`Re`$, $`Ka`$, $`\mathcal{F}(Re)`$, the measured and
+- `predictions.csv`: for each of the 127 measurements, the inputs, $`Re`$, $`Ka`$, $`\mathcal{F}(Re)`$, the measured and
   predicted $`s_T/s_L`$, and $`A_T/A`$ where available.
 
 `data/source/Damkohler_laminar_flames.ipynb` also needs Cantera and openpyxl; it is described in the last section.
+`data/source/Kumar_2026_laminar_flames.py` needs Cantera; it is described with the data of Kumar & Gülder (2026).
 
 ## Model
 
@@ -71,6 +73,7 @@ at the cusp of the spectral eddy viscosity and diffusivity, from fits to Chollet
 | `Smallwood_1995_Ottawa.csv` | Ottawa (1995) | Smallwood *et al.* (1995) | 6 | 6 points; $`s_T`$ at $`\bar c = 0.05`$ |
 | `Tamadonfar_2014_Toronto.csv` | Toronto (2014) | Tamadonfar & Gülder (2014) | 16 | 16 points |
 | `Filatyev_2005_Michigan.csv` | Michigan (2005) | Filatyev *et al.* (2005) | 12 | 7 points; $`A_T/A = (2/\pi)(P_T/\bar P)^2`$ |
+| `Kumar_2026_Toronto.csv` | Toronto (2026) | Kumar & Gülder (2026) | 47 | 47 points; $`s_T`$ at $`\bar c = 0.2`$ |
 | `Damkohler_1940.csv` | Damköhler (1940) | Damköhler (1940) | 22 | 15 points; $`s_T/s_L`$ = `wf_max/wf_min` |
 | `Chollet_1984_spectral_eddy_viscosity.csv` | | Chollet (1984) | 1634 | fits in figure 2(*b*) |
 | `Charlette_2002b_beta_pdf.csv` | | Charlette, Meneveau & Veynante (2002*b*) | 61 | supplementary figure S1 |
@@ -83,11 +86,11 @@ multiplied by $`2/\pi`$ as a consistency factor for comparing the slot burner wi
 
 ### Burner datasets
 
-The seven burner files share the same columns.
+The eight burner files share the same columns.
 
 | Column | Meaning |
 |---|---|
-| `Name`, `Experiment` | short code and identifier of the dataset |
+| `Name`, `Experiment` | short code and identifier of the dataset (for Toronto (2026), `Name` gives the burner configuration) |
 | `Phi`, `P (MPa)`, `T(K)`, `Fuel`, `Le` | equivalence ratio, pressure, unburned temperature, fuel, Lewis number |
 | `u'/sl` | turbulence intensity over laminar burning velocity, $`u'/s_L`$ |
 | `l0/dl` | integral length scale over laminar flame thickness, $`\ell_0/\delta_L`$ |
@@ -170,9 +173,11 @@ Markstein number in the summary files are not meaningful for these flames (see t
 - Filatyev, S. A., Driscoll, J. F., Carter, C. D. & Donbar, J. M. 2005 Measured properties of turbulent premixed flames for model assessment, including burning velocities, stretch rates, and surface densities. *Combust. Flame* **141**, 1–21. [doi:10.1016/j.combustflame.2004.07.010](https://doi.org/10.1016/j.combustflame.2004.07.010)
 - Goodwin, D. G., Moffat, H. K., Schoegl, I., Speth, R. L. & Weber, B. W. 2025 Cantera: an object-oriented software toolkit for chemical kinetics, thermodynamics, and transport processes, version 3.2.0. [doi:10.5281/zenodo.17620923](https://doi.org/10.5281/zenodo.17620923)
 - Kobayashi, H., Tamura, T., Maruta, K., Niioka, T. & Williams, F. A. 1996 Burning velocity of turbulent premixed flames in a high-pressure environment. *Symp. (Int.) Combust.* **26**, 389–396. [doi:10.1016/S0082-0784(96)80240-2](https://doi.org/10.1016/S0082-0784(96)80240-2)
+- Kumar, P. & Gülder, Ö. L. 2026 Burning limits and the role of small scale turbulence in high Karlovitz number premixed flames. arXiv:2611.01010. [doi:10.48550/arXiv.2611.01010](https://doi.org/10.48550/arXiv.2611.01010)
 - Plessing, T., Kortschik, C., Peters, N., Mansour, M. S. & Cheng, R. K. 2000 Measurements of the turbulent burning velocity and the structure of premixed flames on a low-swirl burner. *Proc. Combust. Inst.* **28**, 359–366. [doi:10.1016/S0082-0784(00)80231-3](https://doi.org/10.1016/S0082-0784(00)80231-3)
 - Pope, S. B. 2000 *Turbulent Flows*. Cambridge University Press.
 - Smallwood, G. J., Gülder, Ö. L., Snelling, D. R., Deschamps, B. M. & Gökalp, I. 1995 Characterization of flame front surfaces in turbulent premixed methane/air combustion. *Combust. Flame* **101**, 461–470. [doi:10.1016/0010-2180(94)00226-I](https://doi.org/10.1016/0010-2180(94)00226-I)
+- Smith, G. P., Golden, D. M., Frenklach, M., Moriarty, N. W., Eiteneer, B., Goldenberg, M., Bowman, C. T., Hanson, R. K., Song, S., Gardiner, W. C. Jr., Lissianski, V. V. & Qin, Z. 1999 GRI-Mech 3.0. [combustion.berkeley.edu/gri-mech](http://combustion.berkeley.edu/gri-mech/)
 - Tamadonfar, P. & Gülder, Ö. L. 2014 Flame brush characteristics and burning velocities of premixed turbulent methane/air Bunsen flames. *Combust. Flame* **161**, 3154–3165. [doi:10.1016/j.combustflame.2014.06.014](https://doi.org/10.1016/j.combustflame.2014.06.014)
 - Wabel, T. M., Skiba, A. W. & Driscoll, J. F. 2017 Turbulent burning velocity measurements: extended to extreme levels of turbulence. *Proc. Combust. Inst.* **36**, 1801–1808. [doi:10.1016/j.proci.2016.08.013](https://doi.org/10.1016/j.proci.2016.08.013)
 - Wang, H., You, X., Joshi, A. V., Davis, S. G., Laskin, A., Egolfopoulos, F. & Law, C. K. 2007 USC Mech Version II. High-temperature combustion reaction model of H<sub>2</sub>/CO/C<sub>1</sub>–C<sub>4</sub> compounds. [ignis.usc.edu/USC_Mech_II.htm](http://ignis.usc.edu/USC_Mech_II.htm)
