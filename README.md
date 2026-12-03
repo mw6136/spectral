@@ -45,7 +45,7 @@ The notebook writes to `figures/`:
   predicted $`s_T/s_L`$, and $`A_T/A`$ where available.
 
 `data/source/Damkohler_laminar_flames.ipynb` also needs Cantera and openpyxl; it is described in the last section.
-`data/source/Kumar_2026_laminar_flames.py` needs Cantera; it is described with the data of Kumar & Gülder (2026).
+`data/source/Kumar_2026_laminar_flames.py` needs Cantera.
 
 ## Model
 
@@ -100,6 +100,7 @@ The eight burner files share the same columns.
 | `(P_T/P)^2` | squared ratio of wrinkled to mean flame perimeter in the laser sheet (Filatyev *et al.* 2005) |
 | `Burner Diameter (mm)` | burner exit diameter (slot width for Filatyev *et al.* 2005) |
 | `Taylor (mm)`, `eta (mm)`, `l0 (mm)` | Taylor microscale, Kolmogorov scale, integral length scale |
+| `l0_FR (mm)` | Michigan (2017) only: integral length scale from Taylor's frozen-flow hypothesis, $`L_{x,FR} = L_x [1 + 5(u'/U_0)^2]^{-1/2}`$, where $`L_x`$ is `l0 (mm)` (Wabel, Skiba & Driscoll 2017, eq. 1); no Taylor microscale is reported |
 | `Re_l0 (provided)`, `Ka (provided)`, `Da (provided)` | Reynolds, Karlovitz and Damköhler numbers as given by the source |
 | `D (cm2/s)`, `nu (cm2/s)`, `alpha (cm2/s)`, `Pr` | mass diffusivity, kinematic viscosity, thermal diffusivity, Prandtl number |
 | `Pilot (Y/N)`, `Pilot Fuel` | whether the flame is piloted, and the pilot fuel |
@@ -173,7 +174,7 @@ Markstein number in the summary files are not meaningful for these flames (see t
 - Filatyev, S. A., Driscoll, J. F., Carter, C. D. & Donbar, J. M. 2005 Measured properties of turbulent premixed flames for model assessment, including burning velocities, stretch rates, and surface densities. *Combust. Flame* **141**, 1–21. [doi:10.1016/j.combustflame.2004.07.010](https://doi.org/10.1016/j.combustflame.2004.07.010)
 - Goodwin, D. G., Moffat, H. K., Schoegl, I., Speth, R. L. & Weber, B. W. 2025 Cantera: an object-oriented software toolkit for chemical kinetics, thermodynamics, and transport processes, version 3.2.0. [doi:10.5281/zenodo.17620923](https://doi.org/10.5281/zenodo.17620923)
 - Kobayashi, H., Tamura, T., Maruta, K., Niioka, T. & Williams, F. A. 1996 Burning velocity of turbulent premixed flames in a high-pressure environment. *Symp. (Int.) Combust.* **26**, 389–396. [doi:10.1016/S0082-0784(96)80240-2](https://doi.org/10.1016/S0082-0784(96)80240-2)
-- Kumar, P. & Gülder, Ö. L. 2026 Burning limits and the role of small scale turbulence in high Karlovitz number premixed flames. arXiv:2611.01010. [doi:10.48550/arXiv.2611.01010](https://doi.org/10.48550/arXiv.2611.01010)
+- Kumar, P. & Gülder, Ö. L. 2026 Burning limits and the role of small scale turbulence in high Karlovitz number premixed flames. *Proc. Combust. Inst.* **42**, 106878. [doi:10.1016/j.proci.2026.106878](https://doi.org/10.1016/j.proci.2026.106878)
 - Plessing, T., Kortschik, C., Peters, N., Mansour, M. S. & Cheng, R. K. 2000 Measurements of the turbulent burning velocity and the structure of premixed flames on a low-swirl burner. *Proc. Combust. Inst.* **28**, 359–366. [doi:10.1016/S0082-0784(00)80231-3](https://doi.org/10.1016/S0082-0784(00)80231-3)
 - Pope, S. B. 2000 *Turbulent Flows*. Cambridge University Press.
 - Smallwood, G. J., Gülder, Ö. L., Snelling, D. R., Deschamps, B. M. & Gökalp, I. 1995 Characterization of flame front surfaces in turbulent premixed methane/air combustion. *Combust. Flame* **101**, 461–470. [doi:10.1016/0010-2180(94)00226-I](https://doi.org/10.1016/0010-2180(94)00226-I)
